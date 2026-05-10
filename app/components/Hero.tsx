@@ -1,39 +1,29 @@
-'use client';
+import { ArrowRightOutlined } from '@ant-design/icons';
 
+// Hero.tsx
 export default function Hero() {
-    return (
-        <section className="pt-32 pb-20 px-4 bg-pageBg">
-            <div className="max-w-7xl mx-auto">
-                {/* Content */}
-                <div className="space-y-8 max-w-2xl">
-                    {/* Supertitle */}
-                    <div className="inline-block">
-                        <span className="text-sm font-bold text-primary px-4 py-2 bg-slate-200 rounded-full">
-                            HỆ SINH THÁI CHUYỂN ĐỔI SỐ TOÀN DIỆN
-                        </span>
-                    </div>
-
-                    {/* Main Headline */}
-                    <h1 className="text-5xl lg:text-6xl font-black text-navy leading-tight">
-                        Kiến Tạo Nền Tảng. Đột Phá Doanh Thu Cùng Guru Solutions.
-                    </h1>
-
-                    {/* Subtitle */}
-                    <p className="text-lg text-slate-600 leading-relaxed">
-                        Không chỉ là Marketing. Chúng tôi mang đến hệ sinh thái công nghệ All-in-One giúp doanh nghiệp tối ưu hóa quản lý, tự động hóa quy trình và nâng tầm trải nghiệm khách hàng trong kỷ nguyên số.
-                    </p>
-
-                    {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                        <a href="#ecosystem" className="bg-primary hover:opacity-90 text-white font-bold py-4 px-8 rounded-lg transition transform hover:scale-105 text-center inline-block">
-                            Khám phá Hệ sinh thái
-                        </a>
-                        <button className="border-2 border-primary text-primary hover:bg-slate-200 font-bold py-4 px-8 rounded-lg transition text-center">
-                            Xem Demo
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section className="text-center px-6 py-16 bg-[#f9f4eb] border-b border-[#e7dcc4]">
+      <div className="text-sm md:text-base tracking-[0.2em] text-[#8f7c55] mb-4 uppercase font-semibold font-mono">
+        GuruSolutions — 2024
+      </div>
+      <h1 className="text-4xl md:text-5xl font-semibold text-[#2f2a23] leading-tight mb-4">
+        Vận hành thông minh hơn.<br />
+        <span className="text-[#9a855e]">Tăng trưởng bền vững hơn.</span>
+      </h1>
+      <p className="text-[#6f6253] text-sm max-w-md mx-auto leading-relaxed mb-8">
+        Hệ sinh thái phần mềm quản trị doanh nghiệp toàn diện —&nbsp;
+        <span className="text-[#c9bc86] font-semibold">6 module liên thông</span>, một nền tảng duy nhất.
+      </p>
+      <div className="flex gap-3 justify-center flex-wrap">
+        <button className="inline-flex items-center justify-center gap-2 text-sm px-6 py-3 bg-[#d4c199] text-[#2f2a23] rounded-xl hover:bg-[#c9b27e] transition-all font-semibold shadow-lg shadow-[#d4c199]/30">
+          Dùng thử miễn phí
+          <ArrowRightOutlined className="text-base" />
+        </button>
+        <button className="text-sm px-6 py-3 border border-[#d8c9a4] text-[#9a855e] rounded-xl hover:bg-[#efe7db] transition-colors">
+          Xem demo
+        </button>
+      </div>
+    </section>
+  );
 }

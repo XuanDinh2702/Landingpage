@@ -13,12 +13,12 @@ export default function Header() {
                 </div>
 
                 {/* Navigation Menu */}
-                <div className="hidden md:flex items-center space-x-8">
+                {/* <div className="hidden md:flex items-center space-x-8">
                     <a href="#ecosystem" className="text-slate-700 hover:text-primary transition">Hệ Sinh Thái</a>
                     <a href="#features" className="text-slate-700 hover:text-primary transition">Tính Năng</a>
                     <a href="#social" className="text-slate-700 hover:text-primary transition">Cộng Đồng</a>
                     <a href="#contact" className="text-slate-700 hover:text-primary transition">Liên Hệ</a>
-                </div>
+                </div> */}
 
                 {/* CTA Button */}
                 <div className="flex items-center space-x-4">
