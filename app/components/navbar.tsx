@@ -7,17 +7,17 @@ export default function Navbar() {
   const { t } = useLanguage();
 
   return (
-    <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-[#f5f0e6] border-b border-[#e7dcc4]">
+    <nav className="sticky top-0 z-50 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 bg-[#f5f0e6] border-b border-[#e7dcc4]">
       <img
-        src="https://gurusolutions.vn/_next/image?url=%2Fimages%2Flogo-guruu.png&w=640&q=75"
+        src="https://gurucall.vn/logo-guru.png"
         alt="GuruSolutions"
-        className="h-8 w-auto object-contain"
+        className="h-8 sm:h-10 w-auto object-contain"
       />
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2 sm:gap-4">
         <LanguageSelector />
-        <button className="inline-flex items-center gap-2 text-xs px-4 py-2 bg-[#d4c199] text-[#362f25] rounded-lg hover:bg-[#c5b485] transition-all font-semibold">
+        <button className="inline-flex items-center gap-2 text-xs px-3 sm:px-4 py-2 bg-[#d4c199] text-[#362f25] rounded-lg hover:bg-[#c5b485] transition-all font-semibold">
           {t('tryFree')}
-          <ArrowRightOutlined className="text-base" />
+          <ArrowRightOutlined className="text-sm sm:text-base" />
         </button>
       </div>
     </nav>

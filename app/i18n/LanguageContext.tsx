@@ -4,7 +4,7 @@ import { translations, LanguageKey, TranslationKey } from './translations';
 interface LanguageContextType {
   language: LanguageKey;
   setLanguage: (lang: LanguageKey) => void;
-  t: (key: TranslationKey) => string;
+  t: (key: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -12,8 +12,8 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<LanguageKey>('vi');
 
-  const t = (key: TranslationKey): string => {
-    return translations[language][key] || key;
+  const t = (key: string): string => {
+    return translations[language][key as TranslationKey] || key;
   };
 
   return (

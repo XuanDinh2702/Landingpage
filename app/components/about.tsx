@@ -1,60 +1,61 @@
 import { CalendarOutlined, TeamOutlined, EnvironmentOutlined, CheckCircleOutlined } from '@ant-design/icons';
+import { useLanguage } from '../i18n/LanguageContext';
 
 // About.tsx
 const aboutItems = [
   {
     icon: <CalendarOutlined className="text-[#9a855e] text-xl" />,
-    title: "Thành lập 2024",
-    sub: "2 năm đồng hành cùng doanh nghiệp Việt",
+    titleKey: "stat1Title",
+    subKey: "stat1Sub",
   },
   {
     icon: <TeamOutlined className="text-[#9a855e] text-xl" />,
-    title: "Đội ngũ hơn 10 thành viên chuyên nghiệp",
-    sub: "Kỹ sư, designer và chuyên gia vận hành",
+    titleKey: "stat2Title",
+    subKey: "stat2Sub",
   },
   {
     icon: <EnvironmentOutlined className="text-[#9a855e] text-xl" />,
-    title: "TP.HCM",
-    sub: "Hỗ trợ trực tiếp, không chỉ online",
+    titleKey: "stat3Title",
+    subKey: "stat3Sub",
   },
   {
     icon: <CheckCircleOutlined className="text-[#9a855e] text-xl" />,
-    title: "Được tin dùng bởi doanh nghiệp",
-    sub: "Cam kết chất lượng và hỗ trợ tận tình",
+    titleKey: "stat4Title",
+    subKey: "stat4Sub",
   },
 ];
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
-    <section className="grid grid-cols-1 md:grid-cols-2 border-b border-[#e7dcc4] bg-[#fbf8f2]">
+    <section className="grid grid-cols-1 lg:grid-cols-2 border-b border-[#e7dcc4] bg-[#fbf8f2]">
       {/* Left */}
-      <div className="p-8 md:border-r border-[#e7dcc4] flex flex-col justify-center gap-3">
+      <div className="p-6 sm:p-8 lg:border-r border-[#e7dcc4] flex flex-col justify-center gap-3">
         <div className="text-sm tracking-[0.2em] text-[#8f7c55] uppercase font-semibold font-mono">
-          — Về chúng tôi
+          {t('aboutLabel')}
         </div>
-        <h2 className="text-xl font-semibold text-[#3a342d] leading-snug">
-          Được xây dựng bởi những người hiểu doanh nghiệp Việt
+        <h2 className="text-lg sm:text-xl font-semibold text-[#3a342d] leading-snug">
+          {t('aboutTitle')}
         </h2>
         <p className="text-sm text-[#6e6257] leading-relaxed">
-          GuruSolutions ra đời từ bài toán thực tế — hầu hết doanh nghiệp vừa và nhỏ đang dùng
-          4–6 phần mềm rời rạc, dữ liệu không liên thông, vận hành tốn kém.
+          {t('aboutDesc1')}
         </p>
         <p className="text-sm text-[#6e6257] leading-relaxed">
-          Chúng tôi xây dựng một hệ sinh thái duy nhất — nơi marketing, kho vận, bán hàng và
-          chăm sóc khách hàng hoạt động như một cỗ máy đồng bộ.
+          {t('aboutDesc2')}
         </p>
       </div>
 
       {/* Right */}
-      <div className="p-8 bg-[#f7f2e7] flex flex-col gap-4">
+      <div className="p-6 sm:p-8 bg-[#f7f2e7] flex flex-col gap-3 sm:gap-4">
         {aboutItems.map((item, i) => (
           <div key={i} className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#f4ede2] border border-[#e7dcc4] flex items-center justify-center flex-shrink-0">
+            <div className="w-8 sm:w-10 h-8 sm:h-10 rounded-xl bg-[#f4ede2] border border-[#e7dcc4] flex items-center justify-center flex-shrink-0">
               {item.icon}
             </div>
             <div>
-              <div className="text-sm font-semibold text-[#3a342d]">{item.title}</div>
-              <div className="text-xs text-[#7f6f5d] mt-0.5">{item.sub}</div>
+              <div className="text-sm font-semibold text-[#3a342d]">{t(item.titleKey)}</div>
+              <div className="text-xs text-[#7f6f5d] mt-0.5">{t(item.subKey)}</div>
             </div>
           </div>
         ))}

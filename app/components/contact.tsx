@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   ArrowRightOutlined,
   FacebookFilled,
@@ -26,8 +27,8 @@ const TiktokIcon = (
 interface SocialLink {
   bg: string;
   icon: ReactNode;
-  label: string;
-  sub: string;
+  labelKey: string;
+  subKey: string;
   href: string;
 }
 
@@ -35,41 +36,43 @@ const socialLinks: SocialLink[] = [
   {
     bg: "#f4f2ee",
     icon: ZaloIcon,
-    label: "Zalo Official",
-    sub: "Nhắn tin trực tiếp",
+    labelKey: "zaloLabel",
+    subKey: "zaloSub",
     href: "https://zalo.me",
   },
   {
     bg: "#1877F2",
     icon: <FacebookFilled className="text-white text-base" />,
-    label: "Facebook Page",
-    sub: "@gurusolutions.vn",
+    labelKey: "facebookLabel",
+    subKey: "facebookSub",
     href: "https://facebook.com",
   },
   {
     bg: "black",
     icon: TiktokIcon,
-    label: "TikTok",
-    sub: "@gurusolutions",
+    labelKey: "tiktokLabel",
+    subKey: "tiktokSub",
     href: "https://tiktok.com",
   },
   {
     bg: "#E1306C",
     icon: <InstagramOutlined className="text-white text-base" />,
-    label: "Instagram",
-    sub: "@gurusolutions.vn",
+    labelKey: "instagramLabel",
+    subKey: "instagramSub",
     href: "https://instagram.com",
   },
   {
     bg: "#FF0000",
     icon: <YoutubeFilled className="text-white text-base" />,
-    label: "YouTube",
-    sub: "Demo & hướng dẫn",
+    labelKey: "youtubeLabel",
+    subKey: "youtubeSub",
     href: "https://youtube.com",
   },
 ];
 
-function SocialCard({ bg, icon, label, sub, href }: (typeof socialLinks)[0]) {
+function SocialCard({ bg, icon, labelKey, subKey, href }: SocialLink) {
+  const { t } = useLanguage();
+
   return (
     <a
       href={href}
@@ -84,8 +87,8 @@ function SocialCard({ bg, icon, label, sub, href }: (typeof socialLinks)[0]) {
         {icon}
       </div>
       <div className="flex-1">
-        <div className="text-sm font-semibold text-[#322a1b]">{label}</div>
-        <div className="text-[11px] text-[#a08c5a]">{sub}</div>
+        <div className="text-sm font-semibold text-[#322a1b]">{t(labelKey)}</div>
+        <div className="text-[11px] text-[#a08c5a]">{t(subKey)}</div>
       </div>
       <ArrowRightOutlined className="text-[#c9bc86] text-sm group-hover:translate-x-0.5 transition-transform" />
     </a>
@@ -93,13 +96,15 @@ function SocialCard({ bg, icon, label, sub, href }: (typeof socialLinks)[0]) {
 }
 
 export default function Contact() {
+  const { t } = useLanguage();
+
   return (
-    <section className="px-6 py-8 border-b border-[#e7dcc4] bg-[#fbf8f2]">
-      <div className="text-[10px] tracking-[0.2em] text-[#a08c5a] uppercase font-mono mb-5">
-        — liên hệ chúng tôi
+    <section className="px-4 sm:px-6 py-6 sm:py-8 border-b border-[#e7dcc4] bg-[#fbf8f2]">
+      <div className="text-[10px] tracking-[0.2em] text-[#a08c5a] uppercase font-mono mb-4 sm:mb-5">
+        {t('contactLabel')}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* Col 1 */}
         <div className="flex flex-col gap-2.5">
           {socialLinks.slice(0, 3).map((s, i) => (

@@ -1,56 +1,57 @@
 // Testimonials.tsx
+import { useLanguage } from '../i18n/LanguageContext';
+
 const testimonials = [
   {
-    quote:
-      "GuruSolutions giúp Hương Vân Cát phát triển UI studio và e-commerce một cách chuyên nghiệp. Giao diện đẹp, dễ sử dụng và tăng tỷ lệ chuyển đổi khách hàng đáng kể.",
-    name: "Nguyễn Thành Đạt",
-    role: "Trưởng phòng kinh doanh của Hương Vân Cát",
+    quoteKey: "testimonial1",
+    nameKey: "testimonial1Author",
+    roleKey: "testimonial1Role",
   },
   {
-    quote:
-      "Chương trình loyalty từ GuruSolutions giúp Quang Thành Phát giữ chân khách hàng hiệu quả. Tỷ lệ khách quay lại tăng 50% sau khi triển khai.",
-    name: "Trần Quang Thành",
-    role: "CEO Quang Thành Phát Co",
+    quoteKey: "testimonial2",
+    nameKey: "testimonial2Author",
+    roleKey: "testimonial2Role",
   },
   {
-    quote:
-      "Quản lý inventory và smart marketing của GuruSolutions giúp Trầm Hương Mộc Phúc Duyên tối ưu hóa kho hàng và chạy chiến dịch marketing tự động, tiết kiệm thời gian và chi phí.",
-    name: "Tố Huỳnh",
-    role: "CEO của Trầm Hương Mộc Phúc Duyên",
+    quoteKey: "testimonial3",
+    nameKey: "testimonial3Author",
+    roleKey: "testimonial3Role",
   },
 ];
 
 export default function Testimonials() {
+  const { t } = useLanguage();
+
   return (
-    <section className="px-6 py-8 border-b border-[#e7dcc4] bg-[#fbf8f2]">
-      <div className="text-sm tracking-[0.2em] text-[#8f7c55] uppercase font-semibold font-mono mb-6">
-        — Khách hàng nói gì
+    <section className="px-4 sm:px-6 py-6 sm:py-8 border-b border-[#e7dcc4] bg-[#fbf8f2]">
+      <div className="text-sm tracking-[0.2em] text-[#8f7c55] uppercase font-semibold font-mono mb-4 sm:mb-6">
+        {t('testimonialsLabel')}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        {testimonials.slice(0, 2).map((t, i) => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
+        {testimonials.slice(0, 2).map((testimonial, i) => (
           <div
             key={i}
-            className="p-5 border-l-[3px] border-[#c5b38c] bg-[#f7f2e7] rounded-r-xl"
+            className="p-4 sm:p-5 border-l-[3px] border-[#c5b38c] bg-[#f7f2e7] rounded-r-xl"
           >
             <p className="text-sm text-[#6e6257] leading-relaxed mb-3 italic">
-              "{t.quote}"
+              "{t(testimonial.quoteKey)}"
             </p>
             <div className="text-xs font-semibold text-[#3a342d]">
-              {t.name}
-              <span className="text-[#7f6f5d] font-normal"> — {t.role}</span>
+              {t(testimonial.nameKey)}
+              <span className="text-[#7f6f5d] font-normal"> — {t(testimonial.roleKey)}</span>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="p-5 border-l-[3px] border-[#c5b38c] bg-[#f7f2e7] rounded-r-xl">
+      <div className="p-4 sm:p-5 border-l-[3px] border-[#c5b38c] bg-[#f7f2e7] rounded-r-xl">
         <p className="text-sm text-[#6e6257] leading-relaxed mb-3 italic">
-          "{testimonials[2].quote}"
+          "{t(testimonials[2].quoteKey)}"
         </p>
         <div className="text-xs font-semibold text-[#3a342d]">
-          {testimonials[2].name}
-          <span className="text-[#7f6f5d] font-normal"> — {testimonials[2].role}</span>
+          {t(testimonials[2].nameKey)}
+          <span className="text-[#7f6f5d] font-normal"> — {t(testimonials[2].roleKey)}</span>
         </div>
       </div>
     </section>
